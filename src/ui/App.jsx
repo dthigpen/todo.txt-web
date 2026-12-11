@@ -2099,6 +2099,7 @@ function App() {
           )}
           fileOptions={fileOptions}
           currentKey={currentKey.value}
+          initialFileKey={currentKey.value}
           serverSettings={serverSettings.value}
           onClose={() => {
             setTaskDialogOpen(false);
@@ -3049,10 +3050,11 @@ function TaskRow({ task, onToggle, onEdit }) {
     : "";
   const priority =
     task.priority || (task.completed ? metadataValue(task, "pri") : "");
+  const isOverdue = !task.completed && isDate(dueDate) && dueDate < today();
 
   return (
     <article
-      class={`task-row ${task.completed ? "is-complete" : ""} ${scheduled ? "is-scheduled" : ""}`}
+      class={`task-row ${task.completed ? "is-complete" : ""} ${scheduled ? "is-scheduled" : ""} ${isOverdue ? "is-overdue" : ""}`}
     >
       <button
         class="check-button"
@@ -3103,7 +3105,11 @@ function TaskRow({ task, onToggle, onEdit }) {
                 {item.key}:{item.value}
               </span>
             ))}
-          {dueDate && <span class="created-date">due {dueDate}</span>}
+          {dueDate && (
+            <span class={`created-date ${isOverdue ? "overdue-date" : ""}`}>
+              due {dueDate}
+            </span>
+          )}
           {startDate && (
             <span class={`created-date ${scheduled ? "scheduled-date" : ""}`}>
               starts {startDate}
@@ -3135,6 +3141,7 @@ function TaskDialog({
   allContexts,
   metadataSuggestions,
   fileOptions,
+  initialFileKey,
   onClose,
   onSave,
   onDelete,
@@ -3165,7 +3172,9 @@ function TaskDialog({
   const [recurrenceUnit, setRecurrenceUnit] = useState(
     initialRecurrence?.unit || "w",
   );
-  const [selectedFileKey, setSelectedFileKey] = useState(task?.fileKey || "");
+  const [selectedFileKey, setSelectedFileKey] = useState(
+    task?.fileKey || initialFileKey || "",
+  );
 
   function editField(field, value) {
     setDraft({ ...draft, [field]: value });

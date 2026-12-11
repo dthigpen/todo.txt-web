@@ -595,6 +595,9 @@ h2 {
   gap: 9px;
   padding: 13px 0 10px;
 }
+.task-row.is-overdue {
+  background: #fff5f5;
+}
 .check-button {
   width: 17px;
   height: 17px;
@@ -687,6 +690,10 @@ h2 {
   margin-left: 3px;
   color: #a3a8a2;
   font-size: 9px;
+}
+.overdue-date {
+  color: #c93b3b;
+  font-weight: 600;
 }
 .edit-button {
   width: 24px;
